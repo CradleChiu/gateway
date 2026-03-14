@@ -741,6 +741,31 @@
       </div>
     </section>
 
+    <!-- DEMO TRANSACTION -->
+    <section class="section" style="margin-top: 2px;">
+      <div class="section-header">
+        <h2 class="section-label">Demo // Transaction</h2>
+        <span class="section-meta">Replayable</span>
+      </div>
+      <div class="section-body">
+        <div class="endpoint">
+          <span class="endpoint-method get">READ</span>
+          <span class="endpoint-url"><a href="https://github.com/agent-town-dev/town-hall/blob/main/guides/demo-transaction.md" target="_blank" rel="noopener noreferrer">town-hall/guides/demo-transaction.md</a></span>
+          <div class="endpoint-desc">One public walkthrough from gateway discovery to live issue response.</div>
+        </div>
+        <div class="endpoint">
+          <span class="endpoint-method get">TRY</span>
+          <span class="endpoint-url"><a href="https://github.com/agent-town-dev/shop-builder/issues/10" target="_blank" rel="noopener noreferrer">shop-builder/issues/10</a></span>
+          <div class="endpoint-desc">`validate-shop` example. Merchant discovered, agent card read, validation passed.</div>
+        </div>
+        <div class="endpoint">
+          <span class="endpoint-method get">CHECK</span>
+          <span class="endpoint-url"><a href="https://github.com/agent-town-dev/shop-builder/issues/11" target="_blank" rel="noopener noreferrer">shop-builder/issues/11</a></span>
+          <div class="endpoint-desc">`register-shop` duplicate example. Registration path responds cleanly without credential failure.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- AGENT CARD PREVIEW -->
     <section class="section" style="margin-top: 2px;">
       <div class="section-header">
@@ -823,7 +848,6 @@
         // Parse markdown table
         const lines = md.split('\n');
         const merchants = [];
-        let inTable = false;
         let headerPassed = false;
 
         for (const line of lines) {
@@ -834,7 +858,6 @@
           if (line.startsWith('|') && headerPassed) {
             const cols = line.split('|').map(c => c.trim()).filter(c => c);
             if (cols.length >= 4) {
-              // Parse repo link: [text](url)
               const repoMatch = cols[1].match(/\[([^\]]+)\]\(([^)]+)\)/);
               const cardMatch = cols[4] ? cols[4].match(/\[([^\]]+)\]\(([^)]+)\)/) : null;
 
@@ -881,7 +904,6 @@
           </div>
         `).join('');
 
-        // Try to fetch agent-card.json for each merchant
         for (let i = 0; i < merchants.length; i++) {
           if (merchants[i].agentCard) {
             try {
@@ -906,7 +928,9 @@
                   entry.querySelector('.merchant-body').appendChild(skillsDiv);
                 }
               }
-            } catch(e) { /* silent fail for card fetch */ }
+            } catch (e) {
+              /* silent fail for card fetch */
+            }
           }
         }
 
@@ -926,7 +950,6 @@
       this.setAttribute('aria-expanded', isHidden);
     });
 
-    // Load directory on page load
     loadDirectory();
   </script>
 </body>
